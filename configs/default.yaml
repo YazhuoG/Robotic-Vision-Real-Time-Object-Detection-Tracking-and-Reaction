@@ -1,0 +1,43 @@
+# Default configuration for robotic vision demo
+
+# Video source
+video:
+  source: "data/videos/demo.avi"
+  download_url: "https://github.com/opencv/opencv/raw/master/samples/data/vtest.avi"
+  auto_download: true
+  width: 640  # resize width for inference
+  use_webcam: false  # set to true to use webcam instead
+
+# Detection settings (YOLOv8)
+detection:
+  model: "yolov8n.pt"  # nano model for speed (can use yolov8s, yolov8m, etc.)
+  confidence_threshold: 0.5
+  target_classes: [0]  # 0 = person in COCO dataset
+  device: "cuda"  # will fallback to cpu if cuda unavailable
+  imgsz: 640
+
+# Tracking settings (SORT)
+tracking:
+  max_age: 30  # frames to keep track without detection
+  min_hits: 3  # minimum detections before track is confirmed
+  iou_threshold: 0.3  # IOU threshold for matching
+
+# Controller/Reaction settings
+controller:
+  target_bbox_center_x: 0.5  # normalized [0, 1] - center of frame
+  turn_threshold: 0.15  # deviation from center to trigger turn
+  min_bbox_area: 0.05  # min normalized area to trigger forward movement
+  max_bbox_area: 0.4  # max area before stopping (too close)
+
+# Visualization
+visualization:
+  show_fps: true
+  show_latency: true
+  bbox_thickness: 2
+  font_scale: 0.6
+  font_thickness: 2
+
+# Performance
+performance:
+  max_fps: 30  # cap FPS if needed
+  enable_metrics_logging: true
