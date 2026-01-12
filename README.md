@@ -39,12 +39,12 @@ Video Input → YOLOv8 Detection → SORT Tracking → Command Generation → Vi
 
 ```
 robotic_vision/
-├── notebooks/              # Progressive learning notebooks
+├── notebooks/              # Progressive notebooks
 │   ├── 00_setup_and_video_io.ipynb
 │   ├── 01_detection_yolo.ipynb
 │   ├── 02_tracking_sort.ipynb
 │   ├── 03_reaction_logic.ipynb
-│   └── 04_full_demo.ipynb                # ⭐ COMPLETE DEMO
+│   └── 04_full_demo.ipynb          
 ├── src/                    # Reusable modules
 │   ├── detector.py         # YOLOv8 wrapper
 │   ├── tracker.py          # SORT tracker
@@ -58,6 +58,8 @@ robotic_vision/
 │   ├── run_demo.py         # Interactive demo
 │   └── export_video.py     # Video export
 ├── data/videos/            # Demo videos
+├── README.md
+├── yolov8n.pt
 └── requirements.txt
 ```
 
